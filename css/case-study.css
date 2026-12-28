@@ -368,10 +368,10 @@ body.case-study {
 .cs-photo--2 { --tilt: 4.29deg;  --lift: 0px;                    --shift: -27.5%; }
 .cs-photo--3 { --tilt: -1.41deg; --lift: calc(var(--u) * 36);   --shift: -7.67%; }
 
-/* Guest quotes: cards on the 3-column grid; the quote is semibold, then a teal rule and who said it */
+/* Guest quotes: cards on the 3-column grid; the quote is medium weight, then a teal rule and who said it */
 .cs-card--quote { justify-content: center; padding-bottom: calc(var(--u) * 12); }
 .cs-card--quote-long { padding-inline: calc(var(--u) * 24); padding-top: calc(var(--u) * 24); }
-.cs-testimonial__quote { margin: 0; font-weight: 600; font-size: 16px; line-height: 28px; }
+.cs-testimonial__quote { margin: 0; font-weight: 500; font-size: 16px; line-height: 28px; }
 .cs-testimonial__by {
   margin: 0; padding-top: 12px;
   border-top: 1px solid var(--cs-photo-frame);
