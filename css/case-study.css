@@ -369,14 +369,23 @@ body.case-study {
 .cs-photo--3 { --tilt: -1.41deg; --lift: calc(var(--u) * 36);   --shift: -7.67%; }
 
 /* Guest quotes: cards on the 3-column grid; the quote is medium weight, then a teal rule and who said it */
-.cs-card--quote { justify-content: center; padding-bottom: calc(var(--u) * 12); }
-.cs-card--quote-long { padding-inline: calc(var(--u) * 24); padding-top: calc(var(--u) * 24); }
-.cs-testimonial__quote { margin: 0; font-weight: 500; font-size: 16px; line-height: 28px; }
-.cs-testimonial__by {
-  margin: 0; padding-top: 12px;
-  border-top: 1px solid var(--cs-photo-frame);
-  font-size: 16px; line-height: 28px;
+/* Each card is 399 tall in Figma: the quote is centred in the space above, and the rule and name sit at the bottom.
+   The rule runs 24 in from the card edges; the quote and name are 40 in (24 in the long card). */
+.cs-card--quote { gap: 0; min-height: calc(var(--u) * 399); padding: calc(var(--u) * 40) 0 calc(var(--u) * 15); }
+.cs-card--quote-long { padding-top: calc(var(--u) * 31); }
+.cs-testimonial__quote {
+  flex: 1; display: flex; align-items: center;
+  margin: 0 calc(var(--u) * 40);
+  font-weight: 500; font-size: 16px; line-height: 28px;
 }
+.cs-card--quote-long .cs-testimonial__quote { align-items: flex-start; margin-inline: calc(var(--u) * 24); padding-bottom: 24px; }
+.cs-testimonial__foot {
+  margin-inline: calc(var(--u) * 24); padding-top: 12px;
+  border-top: 1px solid var(--cs-photo-frame);
+}
+.cs-testimonial__by { margin: 0; padding-inline: calc(var(--u) * 16); font-size: 16px; line-height: 28px; }
+.cs-card--quote-long .cs-testimonial__by { padding-inline: 0; }
+.cs-nowrap { white-space: nowrap; }
 
 /* --------------------------------------------------------------------------
    Footer links back to the homepage states (WORK, PLAY, ABOUT)
@@ -513,7 +522,11 @@ body.case-study {
   .cs-photos { width: calc(100% - 48px); flex-direction: column; align-items: center; gap: 48px; padding-block: 16px; }
   .cs-photo { width: min(326px, 100%); transform: rotate(var(--tilt)); }
   .cs-photo + .cs-photo { margin-left: 0; }
-  .cs-card--quote, .cs-card--quote-long { padding: 24px; }
+  .cs-card--quote, .cs-card--quote-long { min-height: 0; padding: 32px 0 16px; }
+  .cs-testimonial__quote, .cs-card--quote-long .cs-testimonial__quote { margin-inline: 24px; padding-bottom: 24px; }
+  .cs-testimonial__foot { margin-inline: 16px; }
+  .cs-testimonial__by { padding-inline: 8px; }
+  .cs-card--quote-long .cs-testimonial__by { padding-inline: 8px; }
 }
 
 /* ==========================================================================
