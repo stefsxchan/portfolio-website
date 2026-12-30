@@ -18,6 +18,7 @@
   --cs-callout: var(--text-secondary); /* the homepage guidelines' philosophy green, #1F6B45 */
   --cs-shadow: 0 4px 30px 10px rgba(0, 0, 0, 0.05);
   --cs-gradient: linear-gradient(202.67deg, #fa8f5c 0%, #a182ed 75.128%);
+  --cs-photo-frame: #08444a;       /* the dark teal frame round the Small Talk event photos (from Figma) */
   --cs-gap: calc(var(--u) * 96);   /* section gap */
   --cs-mark-turn: 0deg;            /* set by js/case-study.js while scrolling */
 }
@@ -314,6 +315,79 @@ body.case-study {
 /* The last phase's closing gap is the space above the footer */
 
 /* --------------------------------------------------------------------------
+   F*ck the Small Talk page (showcase/small-talk.html)
+   Copy, images and image frames are from the Figma "Design Portfolio" file; headings, spacing, cards and
+   dividers follow the Koin and RBC pages. Tilts, offsets and sizes below are the Figma ones.
+   -------------------------------------------------------------------------- */
+
+.cs-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Hero without an image: two columns of facts, 40 apart */
+.cs-hero--text { padding-bottom: calc(var(--u) * 96); }
+.cs-hero__col { flex: none; display: flex; flex-direction: column; gap: 40px; }
+.cs-hero__col--left  { width: calc(var(--u) * 406); }
+.cs-hero__col--right { width: calc(var(--u) * 504); }
+
+/* Text beside a tilted image */
+.cs-split {
+  width: calc(var(--u) * 1002);
+  display: flex; align-items: flex-start; gap: calc(var(--u) * 56);
+}
+.cs-split .cs-narrative { width: auto; flex: 1 1 0; min-width: 0; }
+
+/* Screenshots turn a few degrees. The padding makes the box as big as the turned image, so the text beside it keeps its distance. */
+.cs-tilt { flex: none; }
+.cs-tilt img { display: block; max-width: none; }
+.cs-tilt--post { padding: calc(var(--u) * 5.5) calc(var(--u) * 10.5); margin-top: calc(var(--u) * 11); }
+.cs-tilt--post img { width: calc(var(--u) * 255); height: auto; transform: rotate(-2.57deg); }
+.cs-tilt--card { padding: calc(var(--u) * 10.3) calc(var(--u) * 13.5); }
+.cs-tilt__crop {
+  position: relative; overflow: hidden;
+  width: calc(var(--u) * 317.123); aspect-ratio: 317.123 / 407;
+  transform: rotate(3.9deg);
+}
+.cs-tilt__crop img { position: absolute; left: 0; top: 0; width: 100.76%; height: 100%; }
+
+/* Event photos: a dark teal frame (8px corners, about 7px thick), each turned a different way and set at a different height */
+.cs-photos {
+  width: calc(var(--u) * 1002);
+  display: flex; justify-content: center; align-items: flex-start;
+  padding-block: calc(var(--u) * 12) calc(var(--u) * 52);
+}
+.cs-photo {
+  flex: none; width: calc(var(--u) * 325.867);
+  padding: calc(var(--u) * 6.84) calc(var(--u) * 7.52);
+  background: var(--cs-photo-frame); border-radius: 8px;
+  transform: translateY(var(--lift)) rotate(var(--tilt));
+}
+.cs-photo + .cs-photo { margin-left: calc(var(--u) * -6); }
+.cs-photo__crop { position: relative; overflow: hidden; aspect-ratio: 310.83 / 425.283; }
+/* The photos are 9:16, so each is 130% as tall as its window and moved up to show the part Figma shows */
+.cs-photo__crop img { position: absolute; left: 0; top: var(--shift); width: 100%; height: 129.93%; max-width: none; }
+.cs-photo--1 { --tilt: -4.25deg; --lift: calc(var(--u) * 21);   --shift: -2.86%; }
+.cs-photo--2 { --tilt: 4.29deg;  --lift: 0px;                    --shift: -27.5%; }
+.cs-photo--3 { --tilt: -1.41deg; --lift: calc(var(--u) * 36);   --shift: -7.67%; }
+
+/* Guest quotes: cards on the 3-column grid; the quote is medium weight, then a teal rule and who said it */
+/* Each card is 399 tall in Figma: the quote is centred in the space above, and the rule and name sit at the bottom.
+   The rule runs 24 in from the card edges; the quote and name are 40 in (24 in the long card). */
+.cs-card--quote { gap: 0; min-height: calc(var(--u) * 399); padding: calc(var(--u) * 40) 0 calc(var(--u) * 15); }
+.cs-card--quote-long { padding-top: calc(var(--u) * 31); }
+.cs-testimonial__quote {
+  flex: 1; display: flex; align-items: center;
+  margin: 0 calc(var(--u) * 40);
+  font-weight: 500; font-size: 16px; line-height: 28px;
+}
+.cs-card--quote-long .cs-testimonial__quote { align-items: flex-start; margin-inline: calc(var(--u) * 24); padding-bottom: 24px; }
+.cs-testimonial__foot {
+  margin-inline: calc(var(--u) * 24); padding-top: 12px;
+  border-top: 1px solid var(--cs-photo-frame);
+}
+.cs-testimonial__by { margin: 0; padding-inline: calc(var(--u) * 16); font-size: 16px; line-height: 28px; }
+.cs-card--quote-long .cs-testimonial__by { padding-inline: 0; }
+.cs-nowrap { white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
    Footer links back to the homepage states (WORK, PLAY, ABOUT)
    Lateef 24, white, 40 apart, ending 64 from the right edge of the 1280 canvas (Figma has 65; 64 matches the left edge).
    The copyright and the shared footer bar itself come from styles.css.
@@ -437,6 +511,22 @@ body.case-study {
   .cs-band--evidence { padding-block: 24px 32px; }
   .cs-band--evidence > * { width: calc(100% - 48px); left: 0; }
   .cs-band--final > * { width: calc(100% - 32px); }
+
+  /* Small Talk page: one column; the turned images keep their tilt but sit centred above or below the text */
+  .cs-hero__col--left, .cs-hero__col--right { width: auto; }
+  .cs-hero__col { gap: 40px; }
+  .cs-split, .cs-split--card { width: calc(100% - 48px); flex-direction: column; align-items: stretch; gap: 32px; }
+  .cs-tilt { align-self: center; margin-top: 0; }
+  .cs-tilt--post img { width: min(255px, 70vw); }
+  .cs-tilt__crop { width: min(317px, 78vw); }
+  .cs-photos { width: calc(100% - 48px); flex-direction: column; align-items: center; gap: 48px; padding-block: 16px; }
+  .cs-photo { width: min(326px, 100%); transform: rotate(var(--tilt)); }
+  .cs-photo + .cs-photo { margin-left: 0; }
+  .cs-card--quote, .cs-card--quote-long { min-height: 0; padding: 32px 0 16px; }
+  .cs-testimonial__quote, .cs-card--quote-long .cs-testimonial__quote { margin-inline: 24px; padding-bottom: 24px; }
+  .cs-testimonial__foot { margin-inline: 16px; }
+  .cs-testimonial__by { padding-inline: 8px; }
+  .cs-card--quote-long .cs-testimonial__by { padding-inline: 8px; }
 }
 
 /* ==========================================================================

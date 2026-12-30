@@ -8,7 +8,7 @@ This file is committed to a public repo, so it contains no personal data, contac
 
 - `index.html` — homepage. One page with three states (Work, Play, About) switched by the URL hash: `#work`, `#play`, `#about`. Work is the default.
 - Work tiles lead to **Case Study** pages (several, one per project): `case-study/koin.html` (built, on branch `case-study-koin`), `case-study/rbc.html` (built, on branch `case-study-rbc`; second Work tile, "Royal Bank of Canada"). `case-study/knit-people.html` is a placeholder that redirects to `404.html`; it is no longer linked from the homepage.
-- Play tiles lead to **Showcase** pages (several): `showcase/sketches.html`, `showcase/small-talk.html`. Not built yet: each is a placeholder file that redirects to `404.html` (the "Page coming soon" design). Replace the placeholder file when the page is built, keeping the address.
+- Play tiles lead to **Showcase** pages (several): `showcase/small-talk.html` (built, on branch `showcase-small-talk`; "F*ck the Small Talk" tile; it reuses the case study design system and `css/case-study.css`), `showcase/sketches.html` (not built yet: a placeholder file that redirects to `404.html`, the "Page coming soon" design). Replace a placeholder file when its page is built, keeping the address.
 - `404.html` — "Page coming soon". GitHub Pages serves it for any missing address, so any other missing address shows it too. The unbuilt pages above are placeholder files that redirect there, so they also work on servers that don't serve `404.html` (such as the local one below).
 
 ## Files
@@ -20,8 +20,9 @@ This file is committed to a public repo, so it contains no personal data, contac
 - `js/case-study.js` — case study divider behaviour: the logomark turns with scroll
 - `assets/images/koin/`, `assets/icons/koin/` — images and divider/logo SVGs for the Koin page
 - `assets/images/rbc/`, `assets/icons/rbc/` — images and brand logo for the RBC page; `assets/images/rbc-tile-*.webp` are the two homepage tile screenshots
+- `assets/images/small-talk/` — the five images for the F*ck the Small Talk page (`assets/images/small-talk.webp` is its homepage tile)
 - `assets/fonts/` self-hosted woff2 (Lateef 300/400, Mona Sans variable), `assets/icons/` SVGs, `assets/images/` WebP/PNG
-- `assets/originals/` — full-size source images; kept out of git on purpose
+- Full-size source images are kept outside this folder (`../portfolio-work-original-images/`), so they are never uploaded
 
 ## Run locally
 
